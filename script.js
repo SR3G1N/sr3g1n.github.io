@@ -6,6 +6,7 @@
   function go(i, push) {
     i = Math.max(0, Math.min(names.length - 1, i));
     if (i === cur) return;
+    document.querySelectorAll('dialog[open]').forEach(function (d) { d.close(); });
     cur = i; document.documentElement.style.setProperty('--i', i);
     views.forEach(function (v, n) { if (n === i) { v.removeAttribute('inert'); v.setAttribute('aria-hidden', 'false'); } else { v.setAttribute('inert', ''); v.setAttribute('aria-hidden', 'true'); } });
     document.querySelectorAll('.links a').forEach(function (a) { if (a.dataset.v === names[i]) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
@@ -24,7 +25,7 @@
   window.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
   window.addEventListener('touchend', function (e) {
     var t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
-    if (Math.abs(dx) > 90 && Math.abs(dy) < 50 && !e.target.closest('textarea,pre,input')) go(cur + (dx < 0 ? 1 : -1), true);
+    if (Math.abs(dx) > 90 && Math.abs(dy) < 50 && !e.target.closest('textarea,pre,input,dialog')) go(cur + (dx < 0 ? 1 : -1), true);
   }, { passive: true });
   go(fromHash(), false);
 
@@ -88,5 +89,10 @@
     c.querySelectorAll('li').forEach(function (l, i) { l.style.setProperty('--i', i + 1); });
     var h = c.querySelector('.acc-h');
     h.addEventListener('click', function () { h.setAttribute('aria-expanded', c.classList.toggle('open')); });
+  });
+  document.addEventListener('click', function (e) {
+    var o = e.target.closest('[data-open]');
+    if (o) { document.getElementById(o.dataset.open).showModal(); return; }
+    if (e.target.closest('[data-close]') || (e.target.tagName === 'DIALOG')) { var d = e.target.closest('dialog'); if (d) d.close(); }
   });
 })();

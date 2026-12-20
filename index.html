@@ -66,16 +66,105 @@
 <div class="view" id="v-projects"><main>
   <header class="page-head">
     <h1 style="font-size:clamp(2.2rem,7vw,4.2rem)">Проекты</h1>
-    <p>Здесь будут мои кейсы: задача, решение и результат. Первые появятся совсем скоро.</p>
+    <p>Мои учебные проекты: от описания API до работы с базой данных. Нажми «Открыть кейс», чтобы увидеть задачу, решение и результат.</p>
   </header>
-  <section style="padding-top:2rem">
-    <div class="grid">
-      <article class="card case"><span class="soon">Скоро</span><h3>Описание REST API в Swagger</h3><p>Спецификация API для сервиса: методы, схемы данных и примеры ответов.</p></article>
-      <article class="card case"><span class="soon">Скоро</span><h3>BPMN-модель бизнес-процесса</h3><p>Разбор процесса «как есть», поиск узких мест и схема «как должно быть».</p></article>
-      <article class="card case"><span class="soon">Скоро</span><h3>Автоматизация в n8n</h3><p>Сценарий, который связывает сервисы через API и убирает ручную работу.</p></article>
-      <article class="card case"><span class="soon">Скоро</span><h3>Отчёт в Power BI</h3><p>Интерактивный дашборд на очищенных данных с понятными выводами.</p></article>
-    </div>
-  </section>
+  <section style="padding-top:2rem"><div class="grid"><article class="card case"><span class="soon">Учебный проект</span><h3>Описание REST API в Swagger</h3><p>Спецификация API для сервиса бронирования: методы, схемы данных и ответы.</p><button class="btn" data-open="p1" style="margin-top:1rem;cursor:pointer;color:inherit;background:none">Открыть кейс</button></article><article class="card case"><span class="soon">Учебный проект</span><h3>BPMN-модель бизнес-процесса</h3><p>Схема обработки обращения в техподдержку и поиск узких мест.</p><button class="btn" data-open="p2" style="margin-top:1rem;cursor:pointer;color:inherit;background:none">Открыть кейс</button></article><article class="card case"><span class="soon">Учебный проект</span><h3>SQL: база интернет-магазина</h3><p>Четыре таблицы и запросы с JOIN, группировкой и подзапросом.</p><button class="btn" data-open="p3" style="margin-top:1rem;cursor:pointer;color:inherit;background:none">Открыть кейс</button></article><article class="card case"><span class="soon">Учебный проект</span><h3>Этот сайт и API Playground</h3><p>Сайт-портфолио с интерактивной демонстрацией API.</p><button class="btn" data-open="p4" style="margin-top:1rem;cursor:pointer;color:inherit;background:none">Открыть кейс</button></article></div></section>
+  <dialog id="p1"><button class="x" data-close aria-label="Закрыть">×</button><span class="soon">Учебный проект</span><h3>Описание API сервиса бронирования переговорок</h3>
+<h4>Задача</h4><p>Фронтенду и бэкенду нужен общий «договор»: какие запросы есть, что отправлять и что вернётся в ответ.</p><h4>Решение</h4><p>Описал три метода в формате OpenAPI 3.0: список комнат, создание брони и отмена брони. Для каждого прописал параметры, схему данных и коды ответов, в том числе ошибки 409 (время занято) и 404 (бронь не найдена).</p><pre>openapi: 3.0.3
+info:
+  title: Booking API
+  description: Бронирование переговорных комнат
+  version: 1.0.0
+paths:
+  /rooms:
+    get:
+      summary: Список переговорок
+      responses:
+        &#x27;200&#x27;:
+          description: Успешно
+  /bookings:
+    post:
+      summary: Забронировать переговорку
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: &#x27;#/components/schemas/BookingRequest&#x27;
+      responses:
+        &#x27;201&#x27;:
+          description: Бронь создана
+        &#x27;409&#x27;:
+          description: Время уже занято
+  /bookings/{id}:
+    delete:
+      summary: Отменить бронь
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        &#x27;204&#x27;:
+          description: Бронь отменена
+        &#x27;404&#x27;:
+          description: Бронь не найдена
+components:
+  schemas:
+    BookingRequest:
+      type: object
+      required: [roomId, start, end]
+      properties:
+        roomId:
+          type: integer
+          example: 3
+        start:
+          type: string
+          format: date-time
+        end:
+          type: string
+          format: date-time
+</pre><p><a class="btn" href="projects/booking-api.yaml" download>Скачать booking-api.yaml</a></p><h4>Результат</h4><p>Спецификация открывается в Swagger Editor и превращается в интерактивную документацию, по которой команда может разрабатывать и тестировать API.</p><div class="tags" style="margin-top:1.2rem"><span>OpenAPI 3.0</span><span>Swagger Editor</span><span>YAML</span><span>REST</span></div></dialog><dialog id="p2"><button class="x" data-close aria-label="Закрыть">×</button><span class="soon">Учебный проект</span><h3>Процесс обработки обращения в техподдержку</h3>
+<h4>Задача</h4><p>Понять, как обращение клиента проходит путь до решения и где процесс может застревать.</p><h4>Решение</h4><p>Нарисовал схему в нотации BPMN 2.0 с двумя участниками (клиент и поддержка) и условием «Данных достаточно?». Если данных мало, обращение возвращается клиенту на доработку.</p><div class="svgwrap"><svg viewBox="0 0 700 240" role="img" aria-label="BPMN-схема обработки обращения" width="700" style="min-width:600px;max-width:100%;display:block;margin:1rem 0"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c4b5fd"/></marker></defs>
+<g font-family="Manrope,sans-serif" font-size="12" fill="#f5ecff" text-anchor="middle"><rect x="1" y="1" width="698" height="238" rx="12" fill="rgba(255,255,255,.03)" stroke="#6d5a99"/><line x1="1" y1="110" x2="699" y2="110" stroke="#6d5a99"/>
+<text x="12" y="20" fill="#b9a6d6" text-anchor="start">Клиент</text><text x="12" y="130" fill="#b9a6d6" text-anchor="start">Поддержка</text>
+<g fill="none" stroke="#c4b5fd" stroke-width="1.5" marker-end="url(#ar)"><path d="M54 55H70"/><path d="M210 55H290V160"/><path d="M360 185H380"/><path d="M410 170V80"/><path d="M350 55H330V160"/><path d="M440 185H470"/><path d="M580 185H626"/></g>
+<circle cx="40" cy="55" r="14" fill="#1b4332" stroke="#86efac" stroke-width="2"/><circle cx="640" cy="185" r="14" fill="#4a1d2e" stroke="#fda4af" stroke-width="3"/>
+<g fill="rgba(167,139,250,.18)" stroke="#a78bfa"><rect x="70" y="30" width="140" height="50" rx="10"/><rect x="220" y="160" width="140" height="50" rx="10"/><rect x="350" y="30" width="130" height="50" rx="10"/><rect x="470" y="160" width="110" height="50" rx="10"/></g>
+<path d="M410 170L440 185L410 200L380 185Z" fill="rgba(244,114,182,.2)" stroke="#f472b6"/>
+<text x="140" y="59">Отправить обращение</text><text x="290" y="189">Проверить обращение</text><text x="415" y="59">Дополнить данные</text><text x="525" y="189">Решить проблему</text>
+<text x="410" y="228" fill="#f9a8d4">Данных достаточно?</text><text x="455" y="177" fill="#86efac">Да</text><text x="424" y="125" fill="#fda4af" text-anchor="start">Нет</text></g></svg></div><h4>Результат</h4><p>На схеме виден цикл уточнений: именно он замедляет работу. Это кандидат на улучшение, например автоматическое письмо с чек-листом нужных данных.</p><div class="tags" style="margin-top:1.2rem"><span>BPMN 2.0</span><span>Camunda Modeler / draw.io</span><span>Анализ процессов</span></div></dialog><dialog id="p3"><button class="x" data-close aria-label="Закрыть">×</button><span class="soon">Учебный проект</span><h3>База данных интернет-магазина и SQL-запросы</h3>
+<h4>Задача</h4><p>Научиться доставать из базы ответы на бизнес-вопросы: сколько выручки по городам, кто ничего не купил, какие товары дорогие.</p><h4>Решение</h4><p>Спроектировал учебную базу из четырёх связанных таблиц (клиенты, товары, заказы, позиции заказа) и написал три запроса с JOIN, группировкой и подзапросом.</p><pre>-- Выручка по городам
+SELECT c.city, SUM(oi.qty * p.price) AS revenue
+FROM customers c
+JOIN orders o ON o.customer_id = c.id
+JOIN order_items oi ON oi.order_id = o.id
+JOIN products p ON p.id = oi.product_id
+GROUP BY c.city
+ORDER BY revenue DESC;
+
+city    revenue
+Москва  27500  
+Казань  21500  
+
+-- Клиенты без заказов
+SELECT c.name
+FROM customers c
+LEFT JOIN orders o ON o.customer_id = c.id
+WHERE o.id IS NULL;
+
+name
+Глеб
+
+-- Товары дороже средней цены
+SELECT name, price
+FROM products
+WHERE price &gt; (SELECT AVG(price) FROM products);
+
+name     price
+Монитор  18000</pre><p><a class="btn" href="projects/shop.sql" download>Скачать shop.sql</a></p><h4>Результат</h4><p>Запросы работают и возвращают понятные таблицы. Ниже сами запросы и результаты.</p><div class="tags" style="margin-top:1.2rem"><span>SQL</span><span>JOIN</span><span>GROUP BY</span><span>Подзапросы</span><span>PostgreSQL / SQLite</span></div></dialog><dialog id="p4"><button class="x" data-close aria-label="Закрыть">×</button><span class="soon">Учебный проект</span><h3>Этот сайт и API Playground</h3>
+<h4>Задача</h4><p>Рассказать о себе так, чтобы сайт запоминался, быстро открывался на телефоне и находился в поиске.</p><h4>Решение</h4><p>Собрал одностраничный сайт с горизонтальными переходами и фоновой панорамой. Добавил интерактивную страницу API: можно отправлять свои запросы в демо-режиме или к настоящему тестовому серверу. Настроил SEO: заголовки, описания, карту сайта.</p><p><a class="btn" href="#api" data-v="api">Открыть API Playground</a></p><h4>Результат</h4><p>Сайт бесплатно работает на GitHub Pages, адаптирован под телефоны и добавлен в Google Search Console.</p><div class="tags" style="margin-top:1.2rem"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>REST API</span><span>GitHub Pages</span><span>SEO</span><span>ИИ-ассистент Claude</span></div></dialog>
 </main><footer><span>© 2026 Сергей Полыгин (r3gin)</span><span>Системный анализ · API · Автоматизация</span></footer></div>
 <div class="view" id="v-api"><main>
   <header class="page-head">

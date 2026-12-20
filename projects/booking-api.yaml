@@ -1,0 +1,55 @@
+openapi: 3.0.3
+info:
+  title: Booking API
+  description: Бронирование переговорных комнат
+  version: 1.0.0
+paths:
+  /rooms:
+    get:
+      summary: Список переговорок
+      responses:
+        '200':
+          description: Успешно
+  /bookings:
+    post:
+      summary: Забронировать переговорку
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BookingRequest'
+      responses:
+        '201':
+          description: Бронь создана
+        '409':
+          description: Время уже занято
+  /bookings/{id}:
+    delete:
+      summary: Отменить бронь
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '204':
+          description: Бронь отменена
+        '404':
+          description: Бронь не найдена
+components:
+  schemas:
+    BookingRequest:
+      type: object
+      required: [roomId, start, end]
+      properties:
+        roomId:
+          type: integer
+          example: 3
+        start:
+          type: string
+          format: date-time
+        end:
+          type: string
+          format: date-time
