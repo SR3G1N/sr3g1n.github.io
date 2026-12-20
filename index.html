@@ -1,388 +1,227 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Personal IT Portfolio — системный анализ, API и автоматизация.">
-    <title>Personal IT Portfolio | IT Specialist</title>
-
-    <link rel="stylesheet" href="style.css">
-    <script src="script.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Сергей Полыгин (r3gin) — системный аналитик, API и автоматизация</title>
+<meta name="description" content="Сергей Полыгин, он же r3gin: системный анализ, проектирование API, SQL и автоматизация процессов. Портфолио, навыки и контакты.">
+<link rel="canonical" href="https://sr3g1n.github.io/personal-it-portfolio/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Сергей Полыгин (r3gin) — системный аналитик">
+<meta property="og:description" content="Системный анализ, API, SQL и автоматизация. Портфолио Сергея Полыгина.">
+<meta property="og:url" content="https://sr3g1n.github.io/personal-it-portfolio/">
+<meta name="theme-color" content="#0e0718">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E💜%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
+<script>try{var i=['home','projects','api','contact'].indexOf(location.hash.slice(1));document.documentElement.style.setProperty('--i',i<0?0:i)}catch(e){}</script>
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Сергей Полыгин","alternateName":"r3gin","jobTitle":"Системный аналитик","url":"https://sr3g1n.github.io/personal-it-portfolio/","sameAs":["https://t.me/SR3G1N"]}</script>
 </head>
 <body>
-
-    <header class="header">
-        <a href="#" class="logo">PORTFOLIO<span>.</span></a>
-
-       <nav class="navigation">
-    <a href="#about">Обо мне</a>
-    <a href="#skills">Навыки</a>
-    <a href="#contact">Контакты</a>
+<div class="aurora"><i></i><i></i><i></i></div><div class="glow"></div>
+<nav>
+  <a class="logo" href="#home" data-v="home">r3gin</a>
+  <button class="burger" aria-expanded="false" aria-label="Меню">Меню</button>
+  <ul class="links">
+    <li><a href="#home" data-v="home">Главная</a></li>
+    <li><a href="#projects" data-v="projects">Проекты</a></li>
+    <li><a href="#api" data-v="api">API</a></li>
+    <li><a href="#contact" data-v="contact">Контакты</a></li>
+  </ul>
 </nav>
-        <a href="#contact" class="header-button">Связаться</a>
-    </header>
+<div class="stage"><div class="pano"></div>
+<div class="track">
+<div class="view" id="v-home"><main>
+  <header class="hero">
+    <h1 class="one"><span class="sm">Приветик, я</span> r3gin</h1>
+    <p class="lead">Я помогаю программам договариваться друг с другом. А потом объясняю, как всё устроено. Даже в понедельник утром поймёшь)</p>
+    <div class="btns"><a class="btn main" href="#projects" data-v="projects">Смотреть проекты</a><a class="btn" href="#contact" data-v="contact">Написать мне</a></div>
+    <div class="tags"><span>Системный анализ</span><span>REST API</span><span>SQL</span><span>n8n и Make</span><span>Power BI</span></div>
+  </header>
 
-    <main>
-        <section class="hero">
-            <div class="hero-content">
-                <p class="eyebrow">PERSONAL IT PORTFOLIO</p>
+  <section id="about">
+    <h2>Обо мне</h2>
+    <div class="about">
+      <div>
+        <p>Изучаю системный анализ, проектирование API и работу с данными. Развиваю навыки в SQL, интеграциях и автоматизации процессов.</p>
+        <p>Мне интересно разбираться в устройстве информационных систем, находить эффективные решения и объяснять сложное простыми словами.</p>
+      </div>
+      <div class="card"><div class="stat">6</div><p>направлений, в которых я развиваюсь: от требований и BPMN до автоматизации и веб-разработки.</p></div>
+    </div>
+  </section>
 
-                <h1>
-                    Сложные задачи —
-                    <span>понятные решения.</span>
-                </h1>
-
-                <p class="hero-description">
-                    Системный анализ · API · Автоматизация
-                </p>
-
-                <p class="hero-text">
-                    Изучаю и разрабатываю цифровые решения,
-                    помогающие превращать сложные процессы
-                    в понятные и эффективные системы.
-                </p>
-
-                <div class="hero-actions">
-                    <a href="#skills" class="primary-button">Мои навыки ↗</a>
-                    <a href="#about" class="secondary-button">Обо мне</a>
-                </div>
-            </div>
-
-            <div class="hero-visual">
-                <div class="orbit orbit-one"></div>
-                <div class="orbit orbit-two"></div>
-                <div class="center-circle">
-                    <span>IT</span>
-                </div>
-                <div class="floating-tag tag-one">API</div>
-                <div class="floating-tag tag-two">SQL</div>
-                <div class="floating-tag tag-three">SYSTEM</div>
-            </div>
-        </section>
-
-        
-<section class="about section" id="about">
-    <p class="section-label">01 / ABOUT</p>
-
-    <div class="about-layout">
-
-        <div class="about-text">
-            <h2>Обо мне</h2>
-
-            <p>
-                Изучаю системный анализ, проектирование API
-                и работу с данными. Развиваю навыки работы
-                с SQL, интеграциями и автоматизацией процессов.
-            </p>
-
-            <p>
-                Мне интересно разбираться в устройстве
-                информационных систем, находить эффективные
-                решения и превращать сложные технические
-                задачи в понятные процессы.
-            </p>
+  <section id="skills">
+    <h2>Мои компетенции</h2>
+    <div class="grid">
+      <div class="card acc"><button class="acc-h" aria-expanded="false">Системный анализ</button><div class="acc-b"><div class="acc-i"><p class="sub">Требования, ТЗ, UML, BPMN.</p><ul><li>Сбор и анализ требований</li><li>Создание технических заданий</li><li>Моделирование процессов в BPMN</li></ul></div></div></div>
+      <div class="card acc"><button class="acc-h" aria-expanded="false">API и интеграции</button><div class="acc-b"><div class="acc-i"><p class="sub">REST, JSON, Swagger, Postman.</p><ul><li>Запросы GET, POST, PUT, DELETE</li><li>Анализ JSON-ответов</li><li>Тестирование в Postman, описание в Swagger</li></ul></div></div></div>
+      <div class="card acc"><button class="acc-h" aria-expanded="false">Базы данных</button><div class="acc-b"><div class="acc-i"><p class="sub">SQL, PostgreSQL, MySQL.</p><ul><li>SELECT, JOIN и подзапросы</li><li>Фильтрация и сортировка данных</li><li>Работа с PostgreSQL и MySQL</li></ul></div></div></div>
+      <div class="card acc"><button class="acc-h" aria-expanded="false">Аналитика данных</button><div class="acc-b"><div class="acc-i"><p class="sub">Excel, Power Query, Power BI.</p><ul><li>Анализ данных в Excel</li><li>Очистка данных в Power Query</li><li>Интерактивные отчёты в Power BI</li></ul></div></div></div>
+      <div class="card acc"><button class="acc-h" aria-expanded="false">Автоматизация</button><div class="acc-b"><div class="acc-i"><p class="sub">n8n, Make.</p><ul><li>Сценарии в n8n</li><li>Интеграция сервисов через API</li><li>Триггеры и автоматическая обработка данных</li></ul></div></div></div>
+      <div class="card acc"><button class="acc-h" aria-expanded="false">Веб-разработка</button><div class="acc-b"><div class="acc-i"><p class="sub">HTML, CSS, JavaScript, WordPress.</p><ul><li>Вёрстка страниц на HTML и CSS</li><li>Интерактивность на JavaScript</li><li>Сайты на WordPress</li></ul></div></div></div>
+    </div>
+  </section>
+</main><footer><span>© 2026 Сергей Полыгин (r3gin)</span><span>Системный анализ · API · Автоматизация</span></footer></div>
+<div class="view" id="v-projects"><main>
+  <header class="page-head">
+    <h1 style="font-size:clamp(2.2rem,7vw,4.2rem)">Проекты</h1>
+    <p>Здесь будут мои кейсы: задача, решение и результат. Первые появятся совсем скоро.</p>
+  </header>
+  <section style="padding-top:2rem">
+    <div class="grid">
+      <article class="card case"><span class="soon">Скоро</span><h3>Описание REST API в Swagger</h3><p>Спецификация API для сервиса: методы, схемы данных и примеры ответов.</p></article>
+      <article class="card case"><span class="soon">Скоро</span><h3>BPMN-модель бизнес-процесса</h3><p>Разбор процесса «как есть», поиск узких мест и схема «как должно быть».</p></article>
+      <article class="card case"><span class="soon">Скоро</span><h3>Автоматизация в n8n</h3><p>Сценарий, который связывает сервисы через API и убирает ручную работу.</p></article>
+      <article class="card case"><span class="soon">Скоро</span><h3>Отчёт в Power BI</h3><p>Интерактивный дашборд на очищенных данных с понятными выводами.</p></article>
+    </div>
+  </section>
+</main><footer><span>© 2026 Сергей Полыгин (r3gin)</span><span>Системный анализ · API · Автоматизация</span></footer></div>
+<div class="view" id="v-api"><main>
+  <header class="page-head">
+    <h1 style="font-size:clamp(2.2rem,7vw,4.2rem)">API Playground</h1>
+    <p>Здесь можно своими руками попробовать то, что происходит каждый раз, когда приложение достаёт данные из интернета. Ответы в демо имитируются прямо в браузере.</p>
+  </header>
+  <section style="padding-top:2rem">
+    <div class="grid help">
+      <article class="card"><h3>Что такое API</h3><p>API — это «официант» между программами. Программа говорит ему, что нужно, он идёт на кухню (сервер) и приносит готовое блюдо (данные). Знать, как устроена кухня, не нужно.</p><p>Когда вы смотрите погоду в телефоне, приложение само ничего не измеряет: оно спрашивает у сервиса погоды через API.</p></article>
+      <article class="card"><h3>Зачем это нужно</h3><p>Чтобы разные программы могли общаться: сайт показывает курс валют, магазин принимает оплату картой, мессенджер присылает уведомление. Без API каждая система жила бы сама по себе.</p><p>Моя работа как аналитика: продумать, как именно системы должны «договариваться», и описать это понятно для всех.</p></article>
+      <article class="card"><h3>Как пользоваться демо</h3><ol><li>Выбери готовый запрос или введи свой: метод и адрес можно менять.</li><li>Нажми «Выполнить запрос». Это как сделать заказ официанту.</li><li>Справа появится ответ. Зелёный статус значит «успех», красный значит «ошибка».</li><li>В запросе POST измени текст в окне «Тело запроса» и отправь своё сообщение. Попробуй нарочно сломать его, например удали скобку, и посмотри на ошибку.</li></ol><p>GET — получить данные, POST — отправить данные. Режим «Демо» отвечает прямо в браузере, а «Реальный API» отправляет запрос на настоящий тестовый сервер и требует интернет.</p></article>
+    </div>
+  </section>
+  <section style="padding-top:2.5rem">
+    <div class="card api">
+      <div class="eps"><button class="ep on" id="md">Демо (имитация)</button><button class="ep" id="mr">Реальный API</button></div>
+      <div class="eps" id="eps"></div>
+      <p class="meta" id="desc" style="margin:0"></p>
+      <div class="reqline"><select id="m" class="m" aria-label="Метод"><option>GET</option><option>POST</option><option>PUT</option><option>DELETE</option></select><input id="url" value="/users/1" spellcheck="false" autocomplete="off" aria-label="Адрес запроса"><button class="btn main" id="run">Выполнить запрос</button></div>
+      <p class="meta" id="avail" style="margin:0"></p>
+      <div class="cols">
+        <div>
+          <h3>Тело запроса</h3>
+          <textarea id="body" rows="5" aria-label="Тело запроса" spellcheck="false"></textarea>
+          <h3>Заголовки запроса</h3>
+          <pre id="rh"></pre>
         </div>
-
-        <div class="about-highlights">
-
-            <div class="about-card">
-                <span>01</span>
-                <h3>SYSTEM ANALYSIS</h3>
-            </div>
-
-            <div class="about-card">
-                <span>02</span>
-                <h3>API INTEGRATION</h3>
-            </div>
-
-            <div class="about-card">
-                <span>03</span>
-                <h3>SQL & DATABASES</h3>
-            </div>
-
-            <div class="about-card">
-                <span>04</span>
-                <h3>AUTOMATION</h3>
-            </div>
-
+        <div>
+          <h3>Ответ</h3>
+          <span class="st" id="st">Ожидание запроса</span>
+          <p class="meta" id="hint" style="margin:0 0 .6rem"></p>
+          <pre id="res">Нажми «Выполнить запрос»</pre>
+          <p class="meta" id="meta">Время: — · Размер: —</p>
+          <h3>Заголовки ответа</h3>
+          <pre id="rsh">Ожидание ответа...</pre>
+          <div class="row"><button class="btn" id="cp">Копировать ответ</button><button class="btn" id="dl">Скачать JSON</button></div>
         </div>
-
+      </div>
     </div>
-</section>
-
-
-        <section class="skills section" id="skills">
-            <p class="section-label">02 / SKILLS</p>
-            <h2>Мои компетенции</h2>
-
-            <div class="cards">
-                <article class="skill-card">
-    <span>01</span>
-    <h3>System Analysis</h3>
-    <p>Требования, технические задания, UML, BPMN.</p>
-
-    <div class="skill-details">
-        <p>Анализ бизнес-процессов и проектирование информационных систем.</p>
-        <strong>Примеры задач:</strong>
-        <ul>
-            <li>Сбор и анализ требований</li>
-            <li>Создание технических заданий</li>
-            <li>Моделирование процессов BPMN</li>
-        </ul>
+  </section>
+</main><footer><span>© 2026 Сергей Полыгин (r3gin)</span><span>Системный анализ · API · Автоматизация</span></footer></div>
+<div class="view" id="v-contact"><main>
+  <header class="page-head">
+    <h1 style="font-size:clamp(2.2rem,7vw,4.2rem)">Есть идея проекта?</h1>
+    <p>Расскажи о задаче, и обсудим, как её решить. Отвечаю быстрее всего в Telegram.</p>
+  </header>
+  <section style="padding-top:2rem">
+    <div style="max-width:660px">
+      <div class="contact-list">
+        <button class="card copy" data-copy="@SR3G1N" data-label="Telegram" data-open="https://t.me/SR3G1N"><b>Telegram</b><span>@SR3G1N</span></button>
+        <button class="card copy" data-copy="Reginskiy00@inbox.ru" data-label="Email" data-open="mailto:Reginskiy00@inbox.ru"><b>Email</b><span>Reginskiy00@inbox.ru</span></button>
+        <button class="card copy" data-copy="r3g1na_" data-label="Discord"><b>Discord</b><span>r3g1na_</span></button>
+      </div>
     </div>
-
-    <div class="skill-arrow">⌄</div>
-</article>
-
-                <article class="skill-card">
-    <span>02</span>
-    <h3>API Integration</h3>
-    <p>REST API, JSON, Swagger, Postman.</p>
-
-    <div class="skill-details">
-        <p>Проектирование, тестирование и интеграция API для обмена данными между системами.</p>
-
-        <strong>Примеры задач:</strong>
-        <ul>
-            <li>Работа с GET, POST, PUT, DELETE</li>
-            <li>Анализ JSON-ответов</li>
-            <li>Тестирование API через Postman</li>
-            <li>Описание API в Swagger</li>
-        </ul>
-    </div>
-
-    <div class="skill-arrow">⌄</div>
-</article>
-
-                <article class="skill-card">
-    <span>03</span>
-    <h3>Databases</h3>
-    <p>SQL, PostgreSQL, MySQL.</p>
-
-    <div class="skill-details">
-        <p>Работа с реляционными базами данных, получение, обработка и анализ информации с помощью SQL.</p>
-
-        <strong>Примеры задач:</strong>
-        <ul>
-            <li>Написание SELECT-запросов</li>
-            <li>Использование JOIN и подзапросов</li>
-            <li>Фильтрация и сортировка данных</li>
-            <li>Работа с PostgreSQL и MySQL</li>
-        </ul>
-    </div>
-
-    <div class="skill-arrow">⌄</div>
-</article>
-
-                <article class="skill-card">
-    <span>04</span>
-    <h3>Data Analytics</h3>
-    <p>Excel, Power Query, Power BI.</p>
-
-    <div class="skill-details">
-        <p>Обработка, преобразование и визуализация данных для получения полезной аналитической информации.</p>
-
-        <strong>Примеры задач:</strong>
-        <ul>
-            <li>Анализ данных в Excel</li>
-            <li>Очистка данных через Power Query</li>
-            <li>Создание интерактивных отчётов</li>
-            <li>Визуализация данных в Power BI</li>
-        </ul>
-    </div>
-
-    <div class="skill-arrow">⌄</div>
-</article>
-
-                <article class="skill-card">
-    <span>05</span>
-    <h3>Automation</h3>
-    <p>n8n, Make, автоматизация процессов.</p>
-
-    <div class="skill-details">
-        <p>Создание автоматизированных сценариев для сокращения ручной работы и обмена данными между сервисами.</p>
-
-        <strong>Примеры задач:</strong>
-        <ul>
-            <li>Создание сценариев в n8n</li>
-            <li>Интеграция сервисов через API</li>
-            <li>Автоматическая обработка данных</li>
-            <li>Настройка триггеров и действий</li>
-        </ul>
-    </div>
-
-    <div class="skill-arrow">⌄</div>
-</article>
-
-                <article class="skill-card">
-    <span>06</span>
-    <h3>Web Development</h3>
-    <p>HTML, CSS, JavaScript, WordPress.</p>
-
-    <div class="skill-details">
-        <p>Создание и оформление веб-страниц, работа с интерактивными элементами и интеграциями.</p>
-
-        <strong>Примеры задач:</strong>
-        <ul>
-            <li>Разметка страниц на HTML</li>
-            <li>Стилизация интерфейсов через CSS</li>
-            <li>Добавление интерактивности на JavaScript</li>
-            <li>Работа с сайтами на WordPress</li>
-        </ul>
-    </div>
-
-    <div class="skill-arrow">⌄</div>
-</article>
-            </div>
-        </section>
-<section class="api-lab section" id="api-lab">
-    <p class="section-label">03 / API PLAYGROUND</p>
-    <h2>API Playground</h2>
-    <p class="api-intro">
-        Интерактивная демонстрация REST API.
-        Выбери запрос и посмотри, как сервер возвращает данные.
-    </p>
-<div class="api-mode-switch">
-    <button class="mode-button active" data-mode="demo">
-        DEMO
-    </button>
-
-    <button class="mode-button" data-mode="real">
-        REAL API
-    </button>
-</div>
-    <div class="api-workspace">
-
-        <div class="api-sidebar">
-            <p class="api-sidebar-title">ENDPOINTS</p>
-
-            <button class="endpoint active" data-endpoint="user">
-                <span class="method get">GET</span>
-                <span>/users/1</span>
-            </button>
-
-            <button class="endpoint" data-endpoint="projects">
-                <span class="method get">GET</span>
-                <span>/projects</span>
-            </button>
-
-            <button class="endpoint" data-endpoint="message">
-                <span class="method post">POST</span>
-                <span>/messages</span>
-            </button>
-        </div>
-
-        <div class="api-main">
-            <div class="api-request">
-                <div class="request-line">
-                    <span id="api-method" class="method get">GET</span>
-                    <div id="api-url" class="api-url">/users/1</div>
-                    <button id="send-request" class="send-button">
-                        Выполнить запрос ↗
-                    </button>
-                </div>
-
-                <div class="request-body">
-                    <p class="api-sidebar-title">REQUEST BODY</p>
-                    <textarea id="request-input" spellcheck="false">{
-  "name": "Sergey",
-  "message": "Hello API!"
-}</textarea>
-                </div>
-            </div>
-
-<div class="request-headers">
-    <p class="api-sidebar-title">REQUEST HEADERS</p>
-    <pre id="request-headers">Ожидание запроса...</pre>
-</div>
-<div class="api-response">
-
-    <div class="response-header">
-        <p class="api-sidebar-title">RESPONSE</p>
-        <span id="response-status" class="response-status">
-            Ожидание запроса
-        </span>
-    </div>
-
-    <div class="response-time" id="response-time">
-        Response time: —
-    </div>
-
-    <div class="response-size" id="response-size">
-        Response size: —
-    </div>
-
-    <div class="response-headers">
-        <div class="headers-title">RESPONSE HEADERS</div>
-        <pre id="response-headers">Ожидание ответа...</pre>
-    </div>
-
-    <pre id="response-output" class="json-output"><code class="json-code"></code></pre>
-
-    <button id="copy-response" class="copy-button">
-        Копировать ответ
-    </button>
-
-    <button id="download-response" class="copy-button">
-        Скачать JSON
-    </button>
-
+  </section>
+</main><footer><span>© 2026 Сергей Полыгин (r3gin)</span><span>Системный анализ · API · Автоматизация</span></footer></div>
 </div>
 </div>
-
-<p class="api-demo-note">
-    DEMO ENVIRONMENT · Локальная имитация REST API
-</p>
-
-</section>
-
-        
-
-<section class="contact section" id="contact">
-    <p class="section-label">04 / CONTACT</p>
-    <h2>Есть идея проекта?</h2>
-    <p>Обсудим задачу и возможные варианты решения.</p>
-
-    <button class="primary-button" id="contact-open">
-        Написать мне ↗
-    </button>
-
-    <div class="contact-options" id="contact-options">
-
-        <button class="contact-option" data-copy="Reginskiy00@inbox.ru">
-            <span>Email</span>
-            <span>Reginskiy00@inbox.ru</span>
-        </button>
-
-        <button class="contact-option" data-copy="@SR3G1N">
-            <span>Telegram</span>
-            <span>@SR3G1N</span>
-        </button>
-
-        <button class="contact-option" data-copy="r3g1na_">
-            <span>Discord</span>
-            <span>r3g1na_</span>
-        </button>
-<div class="contact-qr">
-    <p>Или отсканируйте QR-код</p>
-
-    <img
-        src="images/telegram-qr.png"
-        alt="QR-код для перехода в Telegram"
-    >
-
-    <span>Открыть мой Telegram</span>
-</div>
-    </div>
-</section>
-
-
-    </main>
-
-    <footer>
-        <p>PERSONAL IT PORTFOLIO © 2026</p>
-        <p>System Analysis · API · Automation</p>
-    </footer>
-
+<script src="script.js"></script>
+<script>
+(function () {
+  var $ = function (i) { return document.getElementById(i); }, last = '', mode = 'demo';
+  var ST = { 200: 'OK', 201: 'Created', 204: 'No Content', 400: 'Bad Request', 404: 'Not Found', 405: 'Method Not Allowed', 500: 'Server Error' };
+  var U = { 1: { id: 1, name: 'Сергей Полыгин', nickname: 'r3gin', role: 'Системный аналитик' }, 2: { id: 2, name: 'Анна Смирнова', role: 'Тестировщик' }, 3: { id: 3, name: 'Иван Петров', role: 'Разработчик' } };
+  var PR = [{ id: 1, title: 'Описание API в Swagger', status: 'soon' }, { id: 2, title: 'BPMN-модель процесса', status: 'soon' }, { id: 3, title: 'Автоматизация в n8n', status: 'soon' }];
+  var PRESETS = {
+    demo: [['GET', '/users/1', '', 'Запросить данные пользователя с номером 1. Так приложение узнаёт, кто вошёл в аккаунт.'], ['GET', '/projects', '', 'Получить список проектов. Так сайт или приложение показывает каталог.'], ['POST', '/messages', '{\n  "name": "Sergey",\n  "message": "Hello API!"\n}', 'Отправить сообщение на сервер. Так работают формы обратной связи и чаты.']],
+    real: [['GET', '/users/1', '', 'Настоящий запрос: данные тестового пользователя.'], ['GET', '/posts?userId=1', '', 'Настоящий запрос: записи пользователя номер 1 (фильтр после знака ?).'], ['POST', '/posts', '{\n  "title": "Привет",\n  "body": "Мой первый запрос",\n  "userId": 1\n}', 'Настоящий запрос: создать запись. Сервер тестовый и ответит, что создал её, но не сохранит.']]
+  };
+  var AVAIL = { demo: 'Доступно в демо: GET /users/1 (также 2 и 3), GET /users, GET /projects, POST /messages. Любой другой адрес вернёт ошибку 404, это тоже полезно увидеть.', real: 'Тестовый сервер jsonplaceholder.typicode.com. Попробуй: /posts, /posts/1, /todos/3, /users/2, /comments?postId=1 или POST /posts. Нужен интернет.' };
+  function syncBody() { var m = $('m').value; $('body').disabled = !(m === 'POST' || m === 'PUT'); $('body').placeholder = $('body').disabled ? 'У ' + m + '-запроса нет тела' : 'Введи JSON'; }
+  function reqHeaders() { var b = !$('body').disabled; $('rh').textContent = 'Accept: application/json' + (b ? '\nContent-Type: application/json' : '') + '\nHost: ' + (mode === 'demo' ? 'api.r3gin.demo' : 'jsonplaceholder.typicode.com'); }
+  function pick(p) {
+    $('m').value = p[0]; $('url').value = p[1]; $('body').value = p[2]; $('desc').textContent = p[3];
+    $('hint').textContent = ''; syncBody(); reqHeaders();
+    document.querySelectorAll('#eps .ep').forEach(function (b) { b.classList.toggle('on', b.dataset.k === p[0] + p[1]); });
+  }
+  function build() {
+    var box = $('eps'); box.innerHTML = '';
+    PRESETS[mode].forEach(function (p) {
+      var b = document.createElement('button'); b.className = 'ep'; b.dataset.k = p[0] + p[1]; b.textContent = p[0] + ' ' + p[1];
+      b.addEventListener('click', function () { pick(p); }); box.appendChild(b);
+    });
+    $('avail').textContent = AVAIL[mode]; pick(PRESETS[mode][0]);
+  }
+  function setMode(m) { mode = m; $('md').classList.toggle('on', m === 'demo'); $('mr').classList.toggle('on', m === 'real'); build(); }
+  $('md').addEventListener('click', function () { setMode('demo'); });
+  $('mr').addEventListener('click', function () { setMode('real'); });
+  $('m').addEventListener('change', function () { syncBody(); reqHeaders(); $('desc').textContent = 'Свой запрос'; });
+  $('url').addEventListener('input', function () { $('desc').textContent = 'Свой запрос'; });
+  function demo(m, path, body) {
+    var r = path.split('?')[0].replace(/\/+$/, ''), x;
+    if (r === '/users' && m === 'GET') return [200, Object.keys(U).map(function (k) { return U[k]; })];
+    if (x = r.match(/^\/users\/(\d+)$/)) {
+      if (m !== 'GET') return [405, { error: 'Method Not Allowed', message: 'Для /users/{номер} в демо работает только GET' }];
+      return U[x[1]] ? [200, U[x[1]]] : [404, { error: 'Not Found', message: 'Пользователь с таким номером не найден. Попробуй 1, 2 или 3' }];
+    }
+    if (r === '/projects' && m === 'GET') return [200, PR];
+    if (r === '/messages' && m === 'POST') {
+      var d; try { d = JSON.parse(body); } catch (e) { return [400, { error: 'Bad Request', message: 'Тело запроса не является корректным JSON' }]; }
+      return [201, { id: Math.floor(Math.random() * 9000 + 1000), received: d, createdAt: new Date().toISOString() }];
+    }
+    return [404, { error: 'Not Found', message: 'Такого адреса нет. Попробуй /users/1, /users, /projects или POST /messages' }];
+  }
+  function show(s, text, hdr, t0) {
+    var ok = s < 400; last = text;
+    $('st').className = 'st ' + (ok ? 'ok' : 'err'); $('st').textContent = s ? s + ' ' + (ST[s] || '') : 'Нет ответа';
+    $('res').textContent = text.length > 8000 ? text.slice(0, 8000) + '\n… (показано начало, весь ответ в «Скачать JSON»)' : text;
+    $('meta').textContent = 'Время: ' + Math.round(performance.now() - t0) + ' мс · Размер: ' + new Blob([text]).size + ' Б';
+    $('rsh').textContent = hdr;
+    $('hint').textContent = !s ? 'Запрос не дошёл до сервера. Проверь интернет и адрес.' : s < 300 ? 'Всё получилось: сервер ответил на запрос.' : s === 404 ? 'Ошибка 404: такого адреса на сервере нет. Проверь, как он написан.' : 'Ошибка: сервер не принял запрос. Проверь метод, адрес и тело запроса.';
+  }
+  $('run').addEventListener('click', function () {
+    var m = $('m').value, path = $('url').value.trim(), body = $('body').value, btn = $('run'), t0 = performance.now();
+    if (path.charAt(0) !== '/') path = '/' + path;
+    $('url').value = path; btn.disabled = true; btn.textContent = 'Отправка...';
+    $('st').className = 'st'; $('st').textContent = 'Выполняется...';
+    function end() { btn.disabled = false; btn.textContent = 'Выполнить запрос'; }
+    if (mode === 'demo') {
+      setTimeout(function () {
+        var r = demo(m, path, body);
+        show(r[0], JSON.stringify(r[1], null, 2), 'Content-Type: application/json; charset=utf-8\nCache-Control: no-store\nX-Demo: simulated', t0); end();
+      }, 250 + Math.random() * 400);
+      return;
+    }
+    var o = { method: m, headers: { Accept: 'application/json' } };
+    if (!$('body').disabled) { o.body = body; o.headers['Content-Type'] = 'application/json'; }
+    fetch('https://jsonplaceholder.typicode.com' + path, o).then(function (r) {
+      return r.text().then(function (t) {
+        var h = []; r.headers.forEach(function (v, k) { h.push(k + ': ' + v); });
+        try { t = JSON.stringify(JSON.parse(t), null, 2); } catch (e) {}
+        show(r.status, t || '(пустой ответ)', h.join('\n') || '—', t0); end();
+      });
+    }).catch(function () { show(0, '{\n  "error": "Network Error"\n}', '—', t0); end(); });
+  });
+  $('cp').addEventListener('click', function () {
+    if (!last) return; var b = $('cp');
+    (navigator.clipboard ? navigator.clipboard.writeText(last) : Promise.reject()).then(function () { b.textContent = 'Скопировано'; }, function () { b.textContent = 'Не удалось'; });
+    setTimeout(function () { b.textContent = 'Копировать ответ'; }, 1500);
+  });
+  $('dl').addEventListener('click', function () {
+    if (!last) return; var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([last], { type: 'application/json' })); a.download = 'response.json'; a.click();
+  });
+  build();
+})();
+</script>
 </body>
 </html>
