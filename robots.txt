@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://sr3g1n.github.io/personal-it-portfolio/sitemap.xml
+Sitemap: https://sr3g1n.github.io/sitemap.xml
